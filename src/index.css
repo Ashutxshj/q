@@ -1,111 +1,182 @@
+@import "tailwindcss";
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --paper: #f3f0e8;
+  --paper-elevated: #faf8f3;
+  --paper-warm: #ebe6da;
+  --ink: #121210;
+  --ink-muted: #57554d;
+  --ink-subtle: #78756b;
+  --cobalt: #2449d8;
+  --cobalt-dark: #1b38ad;
+  --acid: #e8ff42;
+  --danger: #c62828;
+  --danger-bg: #fdecec;
+  --success: #1b6e35;
+  --hairline: rgba(18, 18, 16, 0.18);
+  --hairline-strong: rgba(18, 18, 16, 0.85);
+}
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+@layer base {
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 2px;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+.font-serif-editorial {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+}
+
+.font-mono-tech {
+  font-family: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.display-tight {
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+
+.display-hero {
+  letter-spacing: -0.06em;
+  line-height: 0.84;
+}
+
+/* Subtle top-lit raised surface & inset input per UI Design Rules */
+.surface-raised {
+  background-color: var(--paper-elevated);
+  border: 1px solid var(--ink);
+  box-shadow: 0 2px 6px rgba(18, 18, 16, 0.08);
+}
+
+.surface-inset {
+  background-color: #ffffff;
+  border: 1px solid rgba(18, 18, 16, 0.35);
+  box-shadow: inset 0 1px 2px rgba(18, 18, 16, 0.07);
+}
+
+.surface-inset:focus {
+  border-color: var(--cobalt);
+  background-color: #ffffff;
+}
+
+.hard-shadow-acid {
+  box-shadow: 6px 6px 0 var(--acid);
+}
+
+.hard-shadow-ink {
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* Film grain texture inspired by editorial zine aesthetic */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.032;
+}
+
+/* Circular editorial arrow button hover */
+.arrow-circle {
+  transition: background-color 0.25s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.25s ease;
+}
+
+.group:hover .arrow-circle,
+.arrow-circle:hover {
+  background-color: var(--acid);
+  border-color: var(--ink);
+  transform: rotate(45deg);
+}
+
+/* Skeleton loader shimmer */
+@keyframes editorialShimmer {
+  0% {
+    background-position: -200% 0;
   }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+  100% {
+    background-position: 200% 0;
   }
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+.skeleton-box {
+  background: linear-gradient(
+    90deg,
+    rgba(18, 18, 16, 0.06) 25%,
+    rgba(18, 18, 16, 0.12) 50%,
+    rgba(18, 18, 16, 0.06) 75%
+  );
+  background-size: 200% 100%;
+  animation: editorialShimmer 1.4s infinite linear;
 }
 
-body {
-  margin: 0;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+/* Success checkmark stroke animation */
+@keyframes drawStroke {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
   }
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+
+@keyframes popReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
-p {
-  margin: 0;
+
+.animate-draw-check {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: drawStroke 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+.animate-pop-reveal {
+  animation: popReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+/* Print optimization for Order Receipt */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
 }
