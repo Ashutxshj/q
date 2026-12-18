@@ -20,6 +20,18 @@ npm run build    # Type-check & build production bundle
 npm run lint     # Run oxlint
 ```
 
+## Deploy to Vercel
+
+The repo includes [vercel.json](./vercel.json) with Vite build settings, asset caching headers, and SPA client-side routing rewrites for `/bag`, `/coupons`, `/checkout`, and `/success`.
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FAshutxshj%2Fq)
+
+1. **Dashboard**: Import `Ashutxshj/q` in [vercel.com/new](https://vercel.com/new). Vercel auto-detects **Vite**, runs `npm run build`, and serves `dist/`.
+2. **CLI**:
+   ```bash
+   npx vercel --prod
+   ```
+
 ## Implemented Screens & Features
 
 1. **01 / Product Listing (`/`)**
