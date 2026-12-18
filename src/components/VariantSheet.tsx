@@ -13,17 +13,11 @@ interface VariantSheetProps {
 
 export const VariantSheet: React.FC<VariantSheetProps> = ({ product, onClose }) => {
   const { bag, addToBag } = useStore();
-  const [selectedVariantId, setSelectedVariantId] = useState<string>('');
+  const initialVariantId =
+    product?.variants.find((v) => v.inStock)?.id ?? product?.variants[0]?.id ?? '';
+  const [selectedVariantId, setSelectedVariantId] = useState<string>(initialVariantId);
   const [quantity, setQuantity] = useState<number>(1);
   const [activeImageIdx, setActiveImageIdx] = useState<0 | 1>(0);
-
-  useEffect(() => {
-    if (!product) return;
-    const firstAvailable = product.variants.find((v) => v.inStock) ?? product.variants[0];
-    setSelectedVariantId(firstAvailable?.id ?? '');
-    setQuantity(1);
-    setActiveImageIdx(0);
-  }, [product]);
 
   useEffect(() => {
     if (!product) return;

@@ -483,7 +483,11 @@ export const ProductListingPage: React.FC = () => {
       )}
 
       {/* Variant Quick-Add Sheet */}
-      <VariantSheet product={activeProduct} onClose={() => setActiveProduct(null)} />
+      <VariantSheet
+        key={activeProduct?.id ?? 'closed'}
+        product={activeProduct}
+        onClose={() => setActiveProduct(null)}
+      />
     </div>
   );
 };

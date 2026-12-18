@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -62,9 +62,9 @@ export const CheckoutPage: React.FC = () => {
   const codAllowed = breakdown.payable < COD_MAX_ORDER;
 
   // Initialize from remembered payment method (fall back to 'upi' if COD ineligible)
-  const [method, setMethod] = useState<PaymentMethodType>(() =>
-    lastPaymentMethod === 'cod' && !codAllowed ? 'upi' : lastPaymentMethod
-  );
+  const [selectedMethod, setSelectedMethod] = useState<PaymentMethodType>(lastPaymentMethod);
+  const method: PaymentMethodType =
+    selectedMethod === 'cod' && !codAllowed ? 'upi' : selectedMethod;
 
   // Address UI states
   const [showAllAddresses, setShowAllAddresses] = useState(false);
@@ -96,15 +96,9 @@ export const CheckoutPage: React.FC = () => {
   const [processingStep, setProcessingStep] = useState('');
   const processingLockRef = useRef(false);
 
-  useEffect(() => {
-    if (method === 'cod' && !codAllowed) {
-      setMethod('upi');
-    }
-  }, [codAllowed, method]);
-
   const handleMethodChange = (next: PaymentMethodType) => {
     if (next === 'cod' && !codAllowed) return;
-    setMethod(next);
+    setSelectedMethod(next);
     setLastPaymentMethod(next);
   };
 
