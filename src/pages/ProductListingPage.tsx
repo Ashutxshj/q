@@ -106,7 +106,7 @@ export const ProductListingPage: React.FC = () => {
               </span>
             </h1>
             <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-[#57554d]">
-              Tactile hardware, acoustic gear, heavy textiles, and desk objects — priced in
+              Tactile hardware, acoustic gear, heavy textiles, and desk objects, priced in
               INR with instant variant picks and free delivery above ₹999.
             </p>
           </div>

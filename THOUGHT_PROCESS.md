@@ -1,4 +1,4 @@
-# Design & Engineering Thought Process — QUICKEEE®
+# Design & Engineering Thought Process: QUICKEEE®
 
 ## 1. Design Direction
 

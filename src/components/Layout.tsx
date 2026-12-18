@@ -198,7 +198,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
           <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono-tech text-[10px] uppercase tracking-[0.13em] text-[#f3f0e8]/65">
             <span>QUICKEEE® STUDIO STOREFRONT · ALL PRICES IN INR (₹)</span>
-            <span>SANDBOX CHECKOUT — NO REAL PAYMENTS PROCESSED</span>
+            <span>SANDBOX CHECKOUT · NO REAL PAYMENTS PROCESSED</span>
           </div>
         </div>
       </footer>

@@ -76,7 +76,7 @@ export const COUPONS: Coupon[] = [
   },
   {
     code: 'NIGHT20',
-    title: '20% off up to ₹800 — Night Owl',
+    title: '20% off up to ₹800 (Night Owl)',
     description: 'Our deepest discount: 20% off capped at ₹800 on orders of ₹3,499+.',
     type: 'percent',
     value: 20,

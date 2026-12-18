@@ -1,4 +1,4 @@
-# QUICKEEE® — Objects & Studio Drop
+# QUICKEEE® · Objects & Studio Drop
 
 A responsive 5-screen e-commerce shopping flow (`Catalogue → Bag → Coupons → Checkout → Payment Success`) built in **React + TypeScript + Vite + Tailwind CSS**.
 

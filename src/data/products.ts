@@ -282,7 +282,7 @@ export const PRODUCTS: Product[] = [
     id: 'riso-print-04',
     indexLabel: '13',
     brand: 'NOCTURNE PRESS',
-    name: 'Risograph Studio Print — Issue 04',
+    name: 'Risograph Studio Print: Issue 04',
     category: 'Objects',
     tagline: 'A2 soy-ink 3-color archival print',
     description:

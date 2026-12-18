@@ -24,7 +24,7 @@ export const SuccessPage: React.FC = () => {
   const handleDownloadReceipt = () => {
     if (!lastOrder) return;
     const lines = [
-      'QUICKEEE® STUDIO — ORDER RECEIPT',
+      'QUICKEEE® STUDIO · ORDER RECEIPT',
       '====================================',
       `Order ID:      ${lastOrder.orderId}`,
       `Date & Time:   ${formatDateTimeIN(lastOrder.placedAt)}`,
@@ -281,7 +281,7 @@ export const SuccessPage: React.FC = () => {
               <p className="text-xs text-[#57554d] mt-0.5">
                 {lastOrder.address.line1}
                 {lastOrder.address.line2 ? `, ${lastOrder.address.line2}` : ''},{' '}
-                {lastOrder.address.city}, {lastOrder.address.state} —{' '}
+                {lastOrder.address.city}, {lastOrder.address.state} -{' '}
                 {lastOrder.address.pincode}
               </p>
             </div>

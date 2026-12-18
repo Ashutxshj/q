@@ -210,7 +210,7 @@ export const VariantSheet: React.FC<VariantSheetProps> = ({ product, onClose }) 
             <div className="pt-2">
               {existingInBag && (
                 <p className="mb-2 font-mono-tech text-[11px] text-[#2449d8]">
-                  Already {existingInBag.quantity} in bag with this variant — adding{' '}
+                  Already {existingInBag.quantity} in bag with this variant. Adding{' '}
                   {quantity} more.
                 </p>
               )}

@@ -63,7 +63,7 @@ export function validateCardNumber(rawNumber: string): string | null {
     return 'Only Visa, Mastercard, or RuPay cards are supported';
   }
   if (!isValidLuhn(digits)) {
-    return 'Card number failed check — verify the digits';
+    return 'Card number failed check. Verify the digits';
   }
   return null;
 }

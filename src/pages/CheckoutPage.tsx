@@ -346,7 +346,7 @@ export const CheckoutPage: React.FC = () => {
                     {selectedAddress.line2 ? `, ${selectedAddress.line2}` : ''}
                   </p>
                   <p className="text-sm text-[#57554d]">
-                    {selectedAddress.city}, {selectedAddress.state} —{' '}
+                    {selectedAddress.city}, {selectedAddress.state} -{' '}
                     <span className="font-mono-tech font-medium text-[#121210]">
                       {selectedAddress.pincode}
                     </span>
@@ -389,7 +389,7 @@ export const CheckoutPage: React.FC = () => {
                         <p className="mt-0.5 text-[#57554d]">
                           {addr.line1}
                           {addr.line2 ? `, ${addr.line2}` : ''}, {addr.city}, {addr.state}{' '}
-                          — {addr.pincode}
+                          - {addr.pincode}
                         </p>
                         <p className="mt-0.5 font-mono-tech text-xs text-[#57554d]">
                           +91 {addr.phone}
