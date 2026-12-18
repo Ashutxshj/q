@@ -165,12 +165,12 @@ export const SuccessPage: React.FC = () => {
       {/* Success Hero Banner */}
       <section className="surface-raised p-6 sm:p-10 animate-pop-reveal">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-b border-[#121210]/15 pb-7">
-          <div className="flex items-start gap-4">
+          <div className="flex items-start gap-3.5 sm:gap-4 min-w-0">
             {/* Animated SVG Checkmark Stamp */}
-            <div className="h-16 w-16 shrink-0 rounded-full border border-[#121210] bg-[#e8ff42] flex items-center justify-center shadow-[4px_4px_0_#121210]">
+            <div className="h-12 w-12 sm:h-16 sm:w-16 shrink-0 rounded-full border border-[#121210] bg-[#e8ff42] flex items-center justify-center shadow-[4px_4px_0_#121210]">
               <svg
                 viewBox="0 0 36 36"
-                className="h-9 w-9 text-[#121210]"
+                className="h-7 w-7 sm:h-9 sm:w-9 text-[#121210]"
                 fill="none"
                 aria-hidden="true"
               >
@@ -185,11 +185,11 @@ export const SuccessPage: React.FC = () => {
               </svg>
             </div>
 
-            <div>
-              <p className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#1b6e35] font-semibold">
+            <div className="min-w-0 flex-1">
+              <p className="font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.12em] text-[#1b6e35] font-semibold break-words">
                 05 / PAYMENT CONFIRMED (MOCKED)
               </p>
-              <h1 className="mt-1.5 text-3xl sm:text-5xl font-black display-hero">
+              <h1 className="mt-1.5 text-[28px] sm:text-5xl font-black display-hero break-words">
                 Order{' '}
                 <span className="font-serif-editorial font-light text-[#2449d8]">
                   confirmed.

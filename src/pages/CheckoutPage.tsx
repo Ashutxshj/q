@@ -674,7 +674,7 @@ export const CheckoutPage: React.FC = () => {
                         </button>
                         <button
                           type="button"
-                          onClick={() => fillTestCard('6070950000000007')}
+                          onClick={() => fillTestCard('6070950000000008')}
                           className="border border-[#121210]/25 bg-[#f3f0e8] px-2 py-1 font-mono-tech text-[10px] hover:bg-[#e8ff42]"
                         >
                           Fill RuPay

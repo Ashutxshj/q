@@ -104,13 +104,15 @@ describe('payment & address validation', () => {
   it('detects Visa, Mastercard, and RuPay accurately', () => {
     expect(detectCardBrand('4111 1111 1111 1111')).toBe('Visa');
     expect(detectCardBrand('5500 0000 0000 0004')).toBe('Mastercard');
-    expect(detectCardBrand('6070 9500 0000 0007')).toBe('RuPay');
+    expect(detectCardBrand('6070 9500 0000 0008')).toBe('RuPay');
     expect(detectCardBrand('6521 1234 5678 9012')).toBe('RuPay');
     expect(detectCardBrand('3714 4963 5398 431')).toBe('Unknown');
   });
 
-  it('validates Luhn checksum', () => {
+  it('validates Luhn checksum including all test cards', () => {
     expect(isValidLuhn('4111 1111 1111 1111')).toBe(true);
+    expect(isValidLuhn('5500 0000 0000 0004')).toBe(true);
+    expect(isValidLuhn('6070 9500 0000 0008')).toBe(true);
     expect(isValidLuhn('4111 1111 1111 1112')).toBe(false);
   });
 

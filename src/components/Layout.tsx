@@ -128,8 +128,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         </div>
 
         {/* Mobile/Tablet Compact 5-Step Strip */}
-        <div className="lg:hidden border-t border-[#121210]/15 bg-[#ebe6da]/70 overflow-x-auto">
-          <div className="flex items-center justify-between px-4 py-2 gap-2 min-w-max font-mono-tech text-[10px] uppercase tracking-[0.11em]">
+        <div className="lg:hidden border-t border-[#121210]/15 bg-[#ebe6da]/70 overflow-x-auto no-scrollbar">
+          <div className="flex items-center justify-between px-3 py-2 gap-1.5 font-mono-tech text-[9.5px] uppercase tracking-[0.08em] whitespace-nowrap">
             {steps.map((step, idx) => {
               const active = isActive(step.path);
               return (
@@ -159,7 +159,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       </header>
 
       {/* Main Content */}
-      <main className="flex-1">{children}</main>
+      <main className="flex-1 min-w-0 overflow-x-clip">{children}</main>
 
       {/* Editorial Footer */}
       <footer className="no-print border-t border-[#121210] bg-[#121210] text-[#f3f0e8]">
@@ -208,7 +208,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         <div
           role="status"
           aria-live="polite"
-          className="no-print fixed bottom-24 lg:bottom-6 left-4 right-4 sm:left-auto sm:right-6 z-50 sm:max-w-sm"
+          className="no-print fixed bottom-24 lg:bottom-6 left-4 right-4 sm:right-auto sm:left-6 z-50 sm:max-w-sm"
         >
           <div className="flex items-center justify-between gap-3 border border-[#121210] bg-[#121210] text-[#f3f0e8] px-4 py-3 shadow-[4px_4px_0_#e8ff42]">
             <span className="text-sm font-medium">{toast.text}</span>
